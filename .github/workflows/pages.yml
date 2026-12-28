@@ -29,6 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           EXPECTED=(
+            "assets/social-preview.png"
             "data/demo-content.js"
             "demo.js"
             "favicon.svg"
@@ -55,7 +56,7 @@ jobs:
           fi
 
           # Verify zero parent-path escapes, external runtime dependencies, or forbidden markers
-          if grep -rnE '\.\./|\bsne_|/api/v1/auth|fonts\.googleapis|cdn\.jsdelivr|cdnjs\.cloudflare|googletagmanager|google-analytics|PRIVATE KEY|gh[pousr]_|github_pat_|\b192\.168\.|\b10\.[0-9]+\.[0-9]+\.' demo/; then
+          if grep -rnE --exclude='*.png' '\.\./|\bsne_|/api/v1/auth|fonts\.googleapis|cdn\.jsdelivr|cdnjs\.cloudflare|googletagmanager|google-analytics|PRIVATE KEY|gh[pousr]_|github_pat_|\b192\.168\.|\b10\.[0-9]+\.[0-9]+\.' demo/; then
             echo "ERROR: Forbidden reference detected inside demo/"
             exit 1
           fi
