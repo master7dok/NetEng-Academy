@@ -1,5 +1,7 @@
 # NetEng Academy — Multi-Vendor Network Engineering Platform
 
+**Live Interactive Demo:** [https://master7dok.github.io/NetEng-Academy/](https://master7dok.github.io/NetEng-Academy/) *(limited public selection using synthetic data — GitHub Pages, zero external dependencies)*
+
 An independent personal engineering project by **Mykhailo Babiuk** exploring multi-vendor network architecture, structured troubleshooting workflows, interactive protocol simulations, and zero-dependency web tooling.
 
 > **Portfolio Separation Notice:** This public repository showcases the architecture, methodology, engineering decisions, sanitized screenshots, and a **limited static interactive demonstration (`demo/`)** using synthetic RFC data only. The full private learning platform (1,789 topics, backend source, personal progress, and operational configs) is maintained separately in a private repository and is **not** published here.
@@ -130,7 +132,9 @@ More architectural decision records are documented in [docs/engineering-decision
 
 ## Running the Public Demo Locally
 
-No build step or package installation is required:
+**Live URL:** [https://master7dok.github.io/NetEng-Academy/](https://master7dok.github.io/NetEng-Academy/) *(deployed via GitHub Actions from `demo/` only; HTTPS enforced).*
+
+No build step or package installation is required to run locally:
 
 1. Clone this repository.
 2. Open `demo/index.html` directly in a modern browser (`file://`), **or** serve the folder locally:
@@ -140,8 +144,6 @@ No build step or package installation is required:
    and visit `http://localhost:8000/demo/`.
 
 Note: Progress inside the demo uses only `localStorage` key `neteng_public_demo_v1` in your own browser and can be cleared at any time with **Reset Demo**.
-
-*(GitHub Pages deployment is not yet active on this repository; see [docs/roadmap.md](docs/roadmap.md) for status.)*
 
 ---
 
