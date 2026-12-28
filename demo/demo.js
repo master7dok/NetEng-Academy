@@ -333,11 +333,11 @@
     return el('div', {},
       el('section', { className: 'hero-panel' },
         el('div', {},
-          el('span', { className: 'hero-eyebrow', textContent: 'Multi-Vendor Network Engineering Platform' }),
-          el('h1', { id: 'main-heading', tabindex: '-1', textContent: 'Explore the NetEng Academy Interactive Demo' }),
+          el('span', { className: 'hero-eyebrow', textContent: 'Interactive Portfolio Demo' }),
+          el('h1', { id: 'main-heading', tabindex: '-1', textContent: 'Explore Selected NetEng Academy Exercises' }),
           el('p', {
             className: 'hero-copy',
-            textContent: 'A standalone, zero-dependency static showcase demonstrating the learning workflow, interactive routing exercises, troubleshooting-first incident method, and scored assessment design — built strictly with synthetic RFC documentation data.'
+            textContent: 'This demonstration contains a limited selection of interactive exercises using synthetic data. The full learning platform is maintained separately. Zero backend, zero login, zero analytics — progress stays only in your browser.'
           }),
           el('div', { className: 'hero-actions' },
             el('button', { type: 'button', className: 'btn btn-primary', onClick: () => navigate('lab', true), textContent: 'Open Routing Lab' }),
@@ -348,10 +348,10 @@
         el('aside', { className: 'hero-scope-box', 'aria-label': 'Public demo scope' },
           el('h2', { className: 'hero-scope-title', textContent: 'Honest Scope Notice' }),
           el('ul', { className: 'scope-list' },
-            el('li', { textContent: 'Limited public subset (4 topics, 1 routing lab, 1 incident, 6 quiz items).' }),
+            el('li', { textContent: 'Interactive Portfolio Demo — limited subset (4 topics, 1 routing lab, 1 incident, 6 quiz items).' }),
+            el('li', { textContent: 'The full learning platform is maintained separately.' }),
             el('li', { textContent: 'All CLI outputs are explicitly labeled simulated evidence.' }),
-            el('li', { textContent: 'No private backend, no authentication, no real network data.' }),
-            el('li', { textContent: 'Progress saves locally only and can be cleared anytime.' })
+            el('li', { textContent: 'Progress saves locally only (neteng_public_demo_v1) and can be cleared anytime.' })
           )
         )
       ),

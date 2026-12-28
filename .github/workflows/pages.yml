@@ -1,0 +1,92 @@
+name: Deploy Public Demo to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "demo/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify demo/ allowlist and stage Pages artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          EXPECTED=(
+            "data/demo-content.js"
+            "demo.js"
+            "favicon.svg"
+            "index.html"
+            "styles.css"
+          )
+
+          # Reject symlinks anywhere under demo/
+          if [ -n "$(find demo -type l)" ]; then
+            echo "ERROR: Symbolic links are forbidden inside demo/"
+            exit 1
+          fi
+
+          # Compare exact file list against strict allowlist
+          ACTUAL_LIST="$(cd demo && find . -type f | sed 's|^\./||' | sort)"
+          EXPECTED_LIST="$(printf '%s\n' "${EXPECTED[@]}" | sort)"
+          if [ "${ACTUAL_LIST}" != "${EXPECTED_LIST}" ]; then
+            echo "ERROR: demo/ contents do not match strict allowlist!"
+            echo "--- Expected ---"
+            echo "${EXPECTED_LIST}"
+            echo "--- Actual ---"
+            echo "${ACTUAL_LIST}"
+            exit 1
+          fi
+
+          # Verify zero parent-path escapes, external runtime dependencies, or forbidden markers
+          if grep -rnE '\.\./|\bsne_|/api/v1/auth|fonts\.googleapis|cdn\.jsdelivr|cdnjs\.cloudflare|googletagmanager|google-analytics|PRIVATE KEY|gh[pousr]_|github_pat_|\b192\.168\.|\b10\.[0-9]+\.[0-9]+\.' demo/; then
+            echo "ERROR: Forbidden reference detected inside demo/"
+            exit 1
+          fi
+
+          # Stage ONLY allowlisted files into _pages/ (+ .nojekyll)
+          rm -rf _pages
+          mkdir -p _pages
+          for rel in "${EXPECTED[@]}"; do
+            mkdir -p "_pages/$(dirname "${rel}")"
+            cp "demo/${rel}" "_pages/${rel}"
+          done
+          touch _pages/.nojekyll
+
+          echo "=== Verified Pages artifact contents ==="
+          (cd _pages && find . -type f | sort)
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact (demo/ only)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_pages"
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
