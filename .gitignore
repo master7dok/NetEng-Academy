@@ -1,0 +1,39 @@
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Local tooling / temp files
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tmp/
+*.log
+*.tmp
+
+# Secrets & environment files
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.db
+*.sqlite
+*.sqlite3
+
+# Archives & local backups
+*.tar
+*.tar.gz
+*.zip
+*.7z
+
+# Browser automation profiles
+.chrome-profile*/
+playwright-report/
+test-results/

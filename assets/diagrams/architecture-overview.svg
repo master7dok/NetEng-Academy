@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">NetEng Academy Conceptual Architecture Overview</title>
+  <desc id="arch-desc">High-level conceptual separation between the public static portfolio demo and the private offline-first learning platform architecture.</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5aa9ff"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="16" fill="#0b0f17"/>
+  <rect x="20" y="20" width="920" height="400" rx="12" fill="#0e1420" stroke="#243247" stroke-width="1.5"/>
+
+  <text x="48" y="58" fill="#e6edf6" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600">NetEng Academy — Conceptual Platform Separation</text>
+  <text x="48" y="80" fill="#8496ad" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">Public static portfolio showcase vs. private offline-first engineering platform (no live links between them)</text>
+
+  <!-- Public Showcase Column -->
+  <rect x="48" y="108" width="290" height="284" rx="10" fill="#121a29" stroke="#2dd4bf" stroke-width="1.5"/>
+  <rect x="64" y="124" width="126" height="22" rx="11" fill="rgba(45,212,191,0.14)"/>
+  <text x="76" y="139" fill="#2dd4bf" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">PUBLIC REPOSITORY</text>
+  <text x="64" y="170" fill="#e6edf6" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Portfolio &amp; Static Demo</text>
+  <text x="64" y="191" fill="#a8b6c9" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Synthetic data only · Zero backend</text>
+
+  <rect x="64" y="212" width="258" height="44" rx="7" fill="#0f1624" stroke="#243247"/>
+  <text x="78" y="231" fill="#e6edf6" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">Architecture &amp; Methodology Docs</text>
+  <text x="78" y="247" fill="#8496ad" font-family="Segoe UI, system-ui, sans-serif" font-size="11">README, ADRs, roadmap, privacy policy</text>
+
+  <rect x="64" y="268" width="258" height="44" rx="7" fill="#0f1624" stroke="#243247"/>
+  <text x="78" y="287" fill="#e6edf6" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">Interactive Demo (demo/)</text>
+  <text x="78" y="303" fill="#8496ad" font-family="Segoe UI, system-ui, sans-serif" font-size="11">LPM/BGP lab, incident sim, quiz</text>
+
+  <rect x="64" y="324" width="258" height="44" rx="7" fill="#0f1624" stroke="#243247"/>
+  <text x="78" y="343" fill="#e6edf6" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">Isolated Demo Browser Storage</text>
+  <text x="78" y="359" fill="#8496ad" font-family="Segoe UI, system-ui, sans-serif" font-size="11">neteng_public_demo_v1 (resettable)</text>
+
+  <!-- Hard Boundary Divider -->
+  <line x1="368" y1="112" x2="368" y2="388" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <rect x="330" y="226" width="76" height="44" rx="6" fill="#0e1420" stroke="#475569"/>
+  <text x="368" y="245" text-anchor="middle" fill="#fbbf24" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="700">NO SHARED</text>
+  <text x="368" y="260" text-anchor="middle" fill="#fbbf24" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="700">HISTORY / API</text>
+
+  <!-- Private Platform Column -->
+  <rect x="398" y="108" width="514" height="284" rx="10" fill="#121a29" stroke="#5aa9ff" stroke-width="1.5"/>
+  <rect x="414" y="124" width="168" height="22" rx="11" fill="rgba(90,169,255,0.14)"/>
+  <text x="426" y="139" fill="#5aa9ff" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">PRIVATE FULL PLATFORM</text>
+  <text x="414" y="170" fill="#e6edf6" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Offline-First Core &amp; Optional Auth Layer</text>
+  <text x="414" y="191" fill="#a8b6c9" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Not included in this public repository · Conceptual design overview</text>
+
+  <!-- Core SPA -->
+  <rect x="414" y="212" width="224" height="92" rx="8" fill="#0f1624" stroke="#334155"/>
+  <text x="428" y="234" fill="#e6edf6" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">Static SPA Shell &amp; Lazy Loader</text>
+  <text x="428" y="253" fill="#a8b6c9" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">12 domains · 1,789 topics (EN/UK/PL)</text>
+  <text x="428" y="270" fill="#a8b6c9" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">11 workbenches · 423 tshoot sims</text>
+  <text x="428" y="287" fill="#8496ad" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Allowlisted loader + inverted search index</text>
+
+  <!-- Lab Center -->
+  <rect x="414" y="320" width="224" height="52" rx="8" fill="#0f1624" stroke="#334155"/>
+  <text x="428" y="341" fill="#e6edf6" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">Offline Lab Center &amp; Progress V2</text>
+  <text x="428" y="358" fill="#8496ad" font-family="Segoe UI, system-ui, sans-serif" font-size="11">205 entries · Python unittest · backup JSON</text>
+
+  <!-- Optional Hosted Auth -->
+  <rect x="676" y="212" width="218" height="92" rx="8" fill="#0f1624" stroke="#334155"/>
+  <text x="690" y="234" fill="#e6edf6" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">Private Auth Service (Design)</text>
+  <text x="690" y="253" fill="#a8b6c9" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">Reverse-proxy subrequest gate</text>
+  <text x="690" y="270" fill="#a8b6c9" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">FastAPI + SQLite WAL + Argon2id</text>
+  <text x="690" y="287" fill="#8496ad" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Fail-closed · Not yet deployed</text>
+
+  <!-- Planned Sync -->
+  <rect x="676" y="320" width="218" height="52" rx="8" fill="#0f1624" stroke="#334155" stroke-dasharray="4 4"/>
+  <text x="690" y="341" fill="#a8b6c9" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">Cross-Device Sync (Planned)</text>
+  <text x="690" y="358" fill="#8496ad" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Optimistic concurrency + tombstones</text>
+
+  <line x1="638" y1="258" x2="672" y2="258" stroke="#5aa9ff" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="638" y1="346" x2="672" y2="346" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-teal)"/>
+</svg>
